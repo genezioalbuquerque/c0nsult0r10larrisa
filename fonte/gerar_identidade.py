@@ -218,6 +218,23 @@ def foto_placeholder():
     return im
 
 
+def foto_circular(arq, lado=560, cx=.505, cy=.25, frac=.62):
+    """Foto profissional em círculo, com aro rosé (centro do rosto em cx, cy; frac = largura do recorte)."""
+    im = Image.open(arq).convert('RGB')
+    L = int(im.width * frac); x0 = int(im.width * cx - L / 2); y0 = int(im.height * cy - L * .42)
+    im = im.crop((x0, y0, x0 + L, y0 + L)).resize((lado, lado), Image.LANCZOS)
+    S = 4; m = Image.new('L', (lado * S, lado * S), 0); d = ImageDraw.Draw(m)
+    b = int(lado * .035) * S
+    d.ellipse((b, b, lado * S - b, lado * S - b), fill=255)
+    m = m.resize((lado, lado), Image.LANCZOS)
+    out = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
+    aro = Image.new('L', (lado * S, lado * S), 0); ImageDraw.Draw(aro).ellipse((0, 0, lado * S - 1, lado * S - 1), fill=255)
+    aro = aro.resize((lado, lado), Image.LANCZOS)
+    out.paste(pinta(aro, 'ouro'), (0, 0))
+    im.putalpha(m); out.paste(im, (0, 0), im)
+    return out
+
+
 if __name__ == '__main__':
     emp = logo_empilhada(1.0)
     hor = logo_horizontal(1.0)
@@ -229,7 +246,16 @@ if __name__ == '__main__':
     p.save(os.path.join(RAIZ, 'marmore.jpg'), quality=86, optimize=True, progressive=True)
     print('marmore.jpg', p.size, os.path.getsize(os.path.join(RAIZ, 'marmore.jpg')) // 1024, 'KB')
     salva_png(marca_dagua(), 'marca-dagua.png')
-    salva_png(foto_placeholder(), 'foto.png', 800)
+    # foto: python3 fonte/gerar_identidade.py --foto CAMINHO.jpg  (sem --foto, mantém o foto.png atual)
+    if '--foto' in sys.argv:
+        salva_png(foto_circular(sys.argv[sys.argv.index('--foto') + 1]), 'foto.png')
+    elif not os.path.exists(os.path.join(RAIZ, 'foto.png')):
+        salva_png(foto_placeholder(), 'foto.png', 800)
+    # versão para os cards dos PDFs de docs/ (fundo do card, sem transparência, em JPEG leve)
+    os.makedirs(os.path.join(AQUI, 'saida'), exist_ok=True)
+    f = Image.open(os.path.join(RAIZ, 'foto.png')).convert('RGBA').resize((600, 600), Image.LANCZOS)
+    cv = Image.new('RGBA', (800, 859), (248, 234, 232, 0)); cv.paste(f, (100, 859 - 600 - 30), f)
+    cv.save(os.path.join(AQUI, 'saida', 'foto-docs.png'))
     # logo para os cabeçalhos dos PDFs de docs/ (mesma proporção da imagem original: 1150x379)
     os.makedirs(os.path.join(AQUI, 'saida'), exist_ok=True)
     lg = pinta(hor_s, (255, 255, 255))

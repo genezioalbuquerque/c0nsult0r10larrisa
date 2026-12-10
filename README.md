@@ -11,7 +11,7 @@ Estrutura (mantenha tudo na mesma pasta do repositório)
   docs/                 PDFs-modelo (preenchimento automático e modelos para imprimir)
   logo.png              logo colorida (rose gold)          logo-branca.png   logo para fundo escuro
   logo-horizontal.png   logo colorida na horizontal      marmore.jpg       papel de fundo (ondas rosé)
-  marca-dagua.png       símbolo do dente, bem claro      foto.png          card final do plano de tratamento
+  marca-dagua.png       símbolo do dente, bem claro      foto.png          foto da Dra. (plano de tratamento, orientações e folder)
   fonte/                scripts que geram a identidade e refazem os PDFs de docs/
 
 Paleta

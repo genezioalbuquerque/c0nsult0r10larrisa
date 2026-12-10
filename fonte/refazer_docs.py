@@ -78,7 +78,7 @@ TEXTOS = [
 IMAGENS = {
     (1150, 379): os.path.join(SAIDA, 'logo-docs.png'),
     (1800, 578): os.path.join(SAIDA, 'logo-docs-cor.png'),
-    (800, 859): os.path.join(RAIZ, 'foto.png'),
+    (800, 859): os.path.join(SAIDA, 'foto-docs.png'),  # foto: cor em JPEG + transparência
     (1240, 1754): os.path.join(SAIDA, 'papel-liso.jpg'),
 }
 
@@ -98,8 +98,20 @@ def imagem_stream(w, h, arq, writer):
         buf = io.BytesIO(); Image.open(arq).convert('RGB').resize((w, h), Image.LANCZOS).save(buf, 'JPEG', quality=86)
         s._data = buf.getvalue()
         s.update({NameObject('/Filter'): NameObject('/DCTDecode')})
+    elif 'foto' in os.path.basename(arq):
+        # foto: cor em JPEG (leve) e transparência em máscara separada
+        s = StreamObject()
+        buf = io.BytesIO(); cv.convert('RGB').save(buf, 'JPEG', quality=88)
+        s._data = buf.getvalue()
+        s.update({NameObject('/Filter'): NameObject('/DCTDecode')})
+        a = StreamObject(); a._data = zlib.compress(cv.getchannel('A').tobytes(), 9)
+        a.update({NameObject('/Type'): NameObject('/XObject'), NameObject('/Subtype'): NameObject('/Image'),
+                  NameObject('/Width'): NumberObject(w), NameObject('/Height'): NumberObject(h),
+                  NameObject('/ColorSpace'): NameObject('/DeviceGray'), NameObject('/BitsPerComponent'): NumberObject(8),
+                  NameObject('/Filter'): NameObject('/FlateDecode')})
+        s[NameObject('/SMask')] = writer._add_object(a)
     else:
-        rgb = cv.convert('RGB') if True else cv
+        rgb = cv.convert('RGB')
         # fundo das áreas transparentes: cor do pixel mais próximo não importa (SMask cobre)
         s = StreamObject(); s._data = zlib.compress(rgb.tobytes(), 9)
         s.update({NameObject('/Filter'): NameObject('/FlateDecode')})
