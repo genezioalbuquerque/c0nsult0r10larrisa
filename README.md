@@ -43,7 +43,8 @@ medicação na prescrição. No termo de clareamento, o item 1 tem linhas para p
 número de sessões e intervalo. Ela não faz implante, então não há termo de implante.
 
 Marca d'água
-O dente aparece bem claro ao fundo dos PDFs de docs/ (menos no prontuário) e é o papel padrão dos
+O dente aparece bem claro ao fundo dos termos de consentimento e do contrato (as folhas com muitas
+caixas ficam sem) e é o papel padrão dos
 documentos emitidos pelo sistema (pode trocar para Padrão ou Mármore na tela de cada documento).
 
 Para refazer a identidade ou os PDFs de docs/

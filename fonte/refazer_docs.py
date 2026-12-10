@@ -181,12 +181,8 @@ def destaques(cont):
     return cont
 
 
-# dente como marca d'água (atrás do conteúdo), menos no prontuário
-COM_MARCA = {'termos_consentimento_por_procedimento.pdf', 'contrato_prestacao_servicos_odontologicos.pdf',
-             'encaminhamento_odontologico_completo.pdf', 'solicitacao_exames_imagem.pdf', 'solicitacao_exames_sangue.pdf',
-             'folha_avulsa_procedimentos_realizados.pdf', 'folder_clareamento_dental.pdf',
-             'orientacoes_pos_clareamento.pdf', 'orientacoes_pos_exodontia.pdf', 'orientacoes_pos_cirurgia_oral.pdf',
-             'orientacoes_pos_restauracoes.pdf', 'orientacoes_pos_restauracoes_sem_anestesia.pdf'}
+# dente como marca d'água (atrás do conteúdo); folhas com muitas caixas ficam sem
+COM_MARCA = {'termos_consentimento_por_procedimento.pdf', 'contrato_prestacao_servicos_odontologicos.pdf'}  # só nas folhas de texto corrido
 SEM_IMPLANTE = {'termos_consentimento_por_procedimento.pdf': 2}  # índice da página do termo de implante
 
 
