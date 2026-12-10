@@ -5,12 +5,12 @@
 <script src="lib/pdf-lib.min.js"></script>
 <style>
 @font-face{font-family:Inter;src:url(lib/fontes/InterVariable.woff2) format('woff2');font-weight:100 900;font-display:swap}
-/* paleta: dourado (principal), salmão, rosa-claro e branco */
-:root{color-scheme:light;--n:#8F6E43;--n2:#B08D57;--s:#D4A086;--r:#F6E8E1;--g:#7E6B60;--l:#F8F3F0;--b:#E8D7CD;--t:#3D302A;--d:#7A5C36}
+/* paleta rose gold: rosé principal, rosé metálico, rosa-claro e branco */
+:root{color-scheme:light;--n:#B0707A;--n2:#C98C91;--s:#E3B3B0;--r:#F8EAE8;--g:#85686C;--l:#FCF5F4;--b:#EED7D6;--t:#4A3236;--d:#B0707A}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--l)}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 /* barra superior */
-header{background:linear-gradient(100deg,#8F6E43,#A9834F 55%,#B9946A);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:10px 22px;border-bottom:3px solid var(--s)}
+header{background:linear-gradient(100deg,#A9636F,#B97B83 55%,#CB9A9C);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:10px 22px;border-bottom:3px solid var(--s)}
 header img{height:40px}.marca{font-size:12px;letter-spacing:3px;font-weight:600}
 .busca{margin-left:auto;display:flex;flex-direction:row;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:0 12px;min-height:44px;flex:0 1 380px}
 .busca input{flex:1;min-width:0;background:transparent;border:0;color:#fff;outline:none;padding:10px 0}.busca input::placeholder{color:#F3E6DA}
@@ -23,7 +23,7 @@ aside{flex:1 1 250px;max-width:290px;background:var(--r);color:var(--t);padding:
 .gs{font-size:10.5px;letter-spacing:1.5px;color:var(--s);font-weight:700;padding:14px 8px 4px}
 .it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:0;border:0;color:var(--t);padding:10px 8px;border-radius:8px;font-size:14.5px}
 .it .n{flex:0 0 24px;font-size:12px;font-weight:700;color:var(--n2)}.it:hover{background:#fff}
-.it.on{background:var(--n);color:#fff;font-weight:600}.it.on .n{color:#F3E2C8}
+.it.on{background:var(--n);color:#fff;font-weight:600}.it.on .n{color:#FBE9E6}
 main{flex:999 1 520px;min-width:0;padding:26px 32px 40px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
 .kick{font-size:12px;letter-spacing:3px;color:var(--s);font-weight:700}h1{margin:4px 0 0;font-size:28px;color:var(--n);letter-spacing:.5px}h2{color:var(--n);margin:.2em 0 .6em}h3{color:var(--n);margin:1.2em 0 .2em;font-size:15px}
@@ -56,7 +56,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--n);color:#fff;padding:12px 20px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:760px){.oit,.ofe{grid-template-columns:1fr 1fr}.oith{display:none}}
 /* prévia A4 */
-.a4{position:relative;background:#fff center/cover no-repeat;border:1px solid var(--b);border-radius:6px;aspect-ratio:210/297;padding:8% 8%;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 20px rgba(143,110,67,.12);overflow:hidden}
+.a4{position:relative;background:#fff center/cover no-repeat;border:1px solid var(--b);border-radius:6px;aspect-ratio:210/297;padding:8% 8%;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 20px rgba(176,112,122,.14);overflow:hidden}
 .a4 .wm{position:absolute;left:19%;top:28%;width:62%;opacity:.5}.a4>*:not(.wm){position:relative}
 .a4 .lg{width:44%;align-self:center}.a4 .tt{font:700 10px Georgia,'Times New Roman',serif;color:var(--n);text-align:center;letter-spacing:1px}
 .a4 .em{height:12%;border:1px solid var(--b)}.a4 .ln{flex:1;background:repeating-linear-gradient(transparent 0 12px,var(--b) 12px 13px)}.a4 .sg{height:1px;width:45%;align-self:flex-end;background:var(--n)}.a4 .ft{height:1px;background:var(--b);margin-top:4px}
@@ -165,7 +165,7 @@ const src=await PD.load(await(await fetch('docs/'+arq+'.pdf')).arrayBuffer()),ou
 if(k=='c')quebra(fn,x('x6'),9.5,[490,490,490,490]).slice(0,4).forEach((l,i)=>V['proc'+i]=l);
 if(k=='e')[['mot','x9',510],['his','x10',510],['hip','x11',240],['tra','x13',240]].forEach(([a,id,w])=>quebra(fn,x(id),9,[w,w]).slice(0,2).forEach((l,i)=>V[a+i]=l));
 if(k=='o'){const l=quebra(fn,x('x3'),9,[305,470,470]);V.adic=l[0];V.adic2=l[1];V.adic3=l[2]}
-const cor=rgb(.24,.19,.16);
+const cor=rgb(0.290,0.196,0.212);
 F.forEach(([c,pg,px,py])=>{const i=pgs.indexOf(pg);if(i<0)return;const g=out.getPage(i),h=g.getHeight();
 if(c in X){if(X[c])g.drawText('X',{x:px,y:h-py,size:9,font:fb,color:cor})}else if(V[c])g.drawText(String(V[c]),{x:px,y:h-py,size:/^adic/.test(c)?9:9.5,font:fn,color:cor})});
 baixar(new Blob([await out.save()],{type:'application/pdf'}),nome+'-'+slug(q.nome)+'.pdf');
@@ -183,7 +183,7 @@ get rce(){const q=cur()||{},f=[!q.cpf&&'CPF',!q.end&&'endereço',!q.cidade&&'cid
 atest:hh+'<label>Dias de repouso<input id="dias"></label></div><label>Observações<textarea id="ob" rows="3"></textarea></label>',
 decl:hh+'</div><label>Motivo<select id="mo"><option>Consulta odontológica</option><option>Procedimento odontológico</option><option>Acompanhamento familiar</option></select></label>'};
 /* ---------- PDF ---------- */
-const NV=[143,110,67],GR=[126,107,96],IN=[61,48,42],LN=[196,168,150],SA=[212,160,134],CLR=[234,216,206];
+const NV=[176,112,122],GR=[133,104,108],IN=[74,50,54],LN=[202,182,181],SA=[227,179,176],CLR=[238,215,214];
 const imgi=src=>new Promise(r=>{if(!src)return r(null);const i=new Image(),j=/\.jpg$/.test(src);i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);r({d:src.startsWith('data:')?src:c.toDataURL(j?'image/jpeg':'image/png',.9),w:i.width,h:i.height,f:j?'JPEG':'PNG',a:src.startsWith('data:')?undefined:src})}catch{r(null)}};i.onerror=()=>r(null);i.src=src});
 const txt=(d,s,x,y,o={})=>{d.setFont(o.f||'helvetica',o.b?'bold':'normal');d.setFontSize(o.s||10);d.setTextColor(...(o.c||IN));d.text(String(s),x,y,o.a?{align:o.a}:undefined)};
 const lin=(d,x1,x2,y,c=LN)=>{d.setDrawColor(...c);d.setLineWidth(.25);d.line(x1,y,x2,y)};
@@ -396,13 +396,13 @@ m.onchange=e=>{const t=e.target,k=t.dataset.k;
  if(t.id=='itp'){const r=new FileReader();r.onload=()=>{try{const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;S.tp=a.map(x=>({n:x.n||'',c:x.c||CATS[5],v:num(x.v),t:x.t||''}));save();aviso('Tabela importada.');render()}catch{alert('Arquivo inválido.')}};r.readAsText(t.files[0])}}}
 /* PDF do plano de tratamento */
 async function orcPDF(o,p,w){const[LB,FT]=await Promise.all([imgi('logo-branca.png'),imgi('foto.png')]);const d=new jspdf.jsPDF({unit:'mm',format:'a4'});
-const WH=[255,255,255],LT=[249,241,237],BD=CLR,CL=[242,228,214],X0=16,X1=194,W=X1-X0;let y;
+const WH=[255,255,255],LT=[248,234,232],BD=CLR,CL=[242,228,214],X0=16,X1=194,W=X1-X0;let y;
 const T=(s,x,yy,op={})=>txt(d,s,x,yy,op),box=(x,yy,w,h,c)=>{d.setFillColor(...c);d.rect(x,yy,w,h,'F')};
 const cab=()=>{box(0,0,210,20,NV);box(0,20,210,2,SA);fit(d,LB,X0,3,42,14);T('Plano de Tratamento  |  '+p.nome,X1,12,{b:1,s:8.5,c:WH,a:'right'});y=32};
 const nova=()=>{d.addPage();cab()},need=h=>{if(y+h>280)nova()};
 const titulo=t=>{need(16);T(t,X0,y+5,{b:1,s:13,c:NV});y+=10};
 // capa
-box(0,0,210,66,NV);d.setDrawColor(176,141,87);d.setLineWidth(.35);[18,30,42].forEach(r=>d.circle(192,22,r,'S'));box(0,66,210,2.6,SA);
+box(0,0,210,66,NV);d.setDrawColor(227,179,176);d.setLineWidth(.35);[18,30,42].forEach(r=>d.circle(192,22,r,'S'));box(0,66,210,2.6,SA);
 fit(d,LB,X0,8,60,20);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...CL);d.text('PLANEJAMENTO PERSONALIZADO',X0,37,{charSpace:1.1});
 T('Plano de Tratamento',X0,49,{b:1,s:24,c:WH});T('Um sorriso mais harmônico, natural e bem planejado, etapa por etapa',X0,57,{s:9.5,c:CL});
 d.setDrawColor(...BD);d.setLineWidth(.3);d.rect(X0,76,W,17);d.line(95,76,95,93);d.line(146,76,146,93);

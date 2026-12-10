@@ -14,13 +14,13 @@ RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 from dente import mask as dente_mask  # noqa: E402
 
-# Paleta (capturada do material antigo: dourado, salmão, rosa-claro e branco)
-DOURADO_ESC = (143, 110, 67)    # #8F6E43  principal (barras, títulos)
-DOURADO = (176, 141, 87)        # #B08D57
-DOURADO_CLA = (217, 194, 154)   # #D9C29A
-SALMAO = (212, 160, 134)        # #D4A086
-ROSA = (246, 232, 225)          # #F6E8E1
-PAPEL = (249, 244, 241)         # #F9F4F1
+# Paleta escolhida: rose gold (opção B). Nomes antigos mantidos para não mexer no resto do script.
+DOURADO_ESC = (176, 112, 122)   # #B0707A  rosé principal (barras, títulos)
+DOURADO = (190, 128, 125)       # #BE807D  rosé metálico (filetes)
+DOURADO_CLA = (240, 212, 200)   # #F0D4C8
+SALMAO = (227, 179, 176)        # #E3B3B0  rosé de destaque
+ROSA = (248, 234, 232)          # #F8EAE8
+PAPEL = (252, 245, 244)         # #FCF5F4
 
 FT = os.path.join(AQUI, 'fontes')
 
@@ -47,10 +47,11 @@ def gradiente(w, h, cores, ang=True):
     return Image.fromarray(out.astype('uint8'), 'RGB')
 
 
-OURO = [(184, 149, 96), (150, 115, 68), (200, 170, 118), (140, 106, 62), (176, 141, 87)]
+# gradiente metálico da logo (rose gold)
+OURO = [(218, 166, 156), (176, 110, 112), (234, 190, 178), (158, 96, 100), (204, 146, 140)]
 # cores do papel de fundo e da marca d'água
-ONDA1, ONDA2, ONDA3, ONDA4 = SALMAO, (222, 178, 152), DOURADO_CLA, (204, 149, 118)
-FILETE, MONO, MARCA = DOURADO, DOURADO, (236, 214, 200)
+ONDA1, ONDA2, ONDA3, ONDA4 = (228, 181, 176), (238, 200, 196), (240, 212, 200), (209, 150, 150)
+FILETE, MONO, MARCA = DOURADO, DOURADO, (246, 223, 222)
 
 
 def pinta(mask, cor):
@@ -245,6 +246,6 @@ if __name__ == '__main__':
     cv.paste(lg, ((1800 - lg.width) // 2, (578 - lg.height) // 2), lg)
     cv.save(os.path.join(AQUI, 'saida', 'logo-docs-cor.png'))
     # papel liso (sem ondas) para os PDFs de docs/ que tinham fundo de mármore
-    arr = np.clip(np.full((1754, 1240, 3), (251, 247, 245), float) + np.random.default_rng(3).normal(0, 1.6, (1754, 1240, 1)), 0, 255)
+    arr = np.clip(np.full((1754, 1240, 3), (252, 247, 246), float) + np.random.default_rng(3).normal(0, 1.6, (1754, 1240, 1)), 0, 255)
     Image.fromarray(arr.astype('uint8')).save(os.path.join(AQUI, 'saida', 'papel-liso.jpg'), quality=86)
     print('ok')

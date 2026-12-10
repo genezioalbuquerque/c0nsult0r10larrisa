@@ -9,13 +9,13 @@ Estrutura (mantenha tudo na mesma pasta do repositório)
   index.html            o sistema (HTML, CSS e JavaScript)
   lib/                  jsPDF 2.5.1, pdf-lib 1.17.1 e a fonte Inter (sem depender de site externo)
   docs/                 PDFs-modelo (preenchimento automático e modelos para imprimir)
-  logo.png              logo colorida (dourado)          logo-branca.png   logo para fundo escuro
-  logo-horizontal.png   logo colorida na horizontal      marmore.jpg       papel de fundo (rosa e salmão)
+  logo.png              logo colorida (rose gold)          logo-branca.png   logo para fundo escuro
+  logo-horizontal.png   logo colorida na horizontal      marmore.jpg       papel de fundo (ondas rosé)
   marca-dagua.png       símbolo do dente, bem claro      foto.png          card final do plano de tratamento
   fonte/                scripts que geram a identidade e refazem os PDFs de docs/
 
 Paleta
-  Dourado (principal) #8F6E43 · Dourado #B08D57 · Salmão #D4A086 · Rosa-claro #F6E8E1 · Papel #F9F4F1 · Texto #3D302A
+  Rose gold: rosé principal #B0707A · rosé metálico #BE807D · rosé de destaque #E3B3B0 · rosa-claro #F8EAE8 · papel #FCF5F4 · texto #4A3236
 
 Como publicar no GitHub Pages
 1. Settings > Pages. Em "Branch", escolha "main" e a pasta "/ (root)". Salve.

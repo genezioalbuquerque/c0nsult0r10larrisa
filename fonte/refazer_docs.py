@@ -1,7 +1,7 @@
 """Refaz os PDFs-modelo de docs/ com a identidade da Dra. Larissa Colaço.
 
 Parte dos PDFs-modelo do sistema do Dr. Genézio (mesmo layout) e troca:
-  - cores (azul-marinho -> dourado/salmão/rosa-claro),
+  - cores (azul-marinho -> rose gold),
   - logo, papel de fundo e foto,
   - nome, CRO, telefone, e o gênero ("o cirurgião-dentista" -> "a cirurgiã-dentista",
     "o CONTRATADO" -> "a CONTRATADA").
@@ -27,17 +27,17 @@ def c(r, g, b):
 
 # cores (operandos rg/RG) -> nova paleta
 CORES = {
-    '.039216 .145098 .25098': c(143, 110, 67),   # azul-marinho -> dourado escuro (principal)
-    '0.039216 0.145098 0.25098': c(143, 110, 67),
-    '.105882 .121569 .137255': c(61, 48, 42),    # texto
-    '0.106 0.122 0.137': c(61, 48, 42),
-    '.356863 .4 .439216': c(126, 107, 96),       # cinza -> cinza quente
-    '.788235 .811765 .835294': c(226, 203, 189),  # bordas -> rosado
-    '0.788235 0.811765 0.835294': c(226, 203, 189),
-    '0 .2 .4': c(176, 141, 87),                  # azul secundário -> dourado
-    '.541176 .576471 .607843': c(190, 160, 142),  # cinza claro
-    '.92549 .937255 .94902': c(249, 241, 237),   # fundo claro -> rosa-claro
-    '.078431 .211765 .360784': c(212, 160, 134),  # azul médio -> salmão
+    '.039216 .145098 .25098': c(176, 112, 122),   # azul-marinho -> rosé principal
+    '0.039216 0.145098 0.25098': c(176, 112, 122),
+    '.105882 .121569 .137255': c(74, 50, 54),     # texto
+    '0.106 0.122 0.137': c(74, 50, 54),
+    '.356863 .4 .439216': c(133, 104, 108),       # cinza -> cinza rosado
+    '.788235 .811765 .835294': c(232, 204, 203),  # bordas
+    '0.788235 0.811765 0.835294': c(232, 204, 203),
+    '0 .2 .4': c(190, 128, 125),                  # azul secundário -> rosé metálico
+    '.541176 .576471 .607843': c(196, 160, 162),  # cinza claro
+    '.92549 .937255 .94902': c(248, 234, 232),    # fundo claro -> rosa-claro
+    '.078431 .211765 .360784': c(214, 150, 150),  # azul médio -> rosé de destaque
 }
 
 # textos (já no formato de string PDF, com escapes octais)
