@@ -48,6 +48,9 @@ def gradiente(w, h, cores, ang=True):
 
 
 OURO = [(184, 149, 96), (150, 115, 68), (200, 170, 118), (140, 106, 62), (176, 141, 87)]
+# cores do papel de fundo e da marca d'água
+ONDA1, ONDA2, ONDA3, ONDA4 = SALMAO, (222, 178, 152), DOURADO_CLA, (204, 149, 118)
+FILETE, MONO, MARCA = DOURADO, DOURADO, (236, 214, 200)
 
 
 def pinta(mask, cor):
@@ -170,21 +173,21 @@ def papel(w=1240, h=1754):
         return [(x, f(x)) for x in xs]
     xs = np.linspace(0, 1, 120)
     # topo: duas faixas suaves nas laterais, finas no centro
-    onda([(0, 0)] + curva(xs[:70], lambda x: .048 - .046 * np.sin(np.pi * x / .58 / 2) ** 2) + [(.58, 0)], SALMAO + (235,))
-    onda([(.42, 0)] + curva(np.linspace(.42, 1, 70), lambda x: .040 * np.sin(np.pi * (x - .42) / .58 / 2) ** 1.6) + [(1, 0)], (222, 178, 152, 235))
-    onda([(.55, 0)] + curva(np.linspace(.55, 1, 60), lambda x: .022 * np.sin(np.pi * (x - .55) / .45 / 2) ** 1.4) + [(1, 0)], DOURADO_CLA + (200,))
+    onda([(0, 0)] + curva(xs[:70], lambda x: .048 - .046 * np.sin(np.pi * x / .58 / 2) ** 2) + [(.58, 0)], ONDA1 + (235,))
+    onda([(.42, 0)] + curva(np.linspace(.42, 1, 70), lambda x: .040 * np.sin(np.pi * (x - .42) / .58 / 2) ** 1.6) + [(1, 0)], ONDA2 + (235,))
+    onda([(.55, 0)] + curva(np.linspace(.55, 1, 60), lambda x: .022 * np.sin(np.pi * (x - .55) / .45 / 2) ** 1.4) + [(1, 0)], ONDA3 + (200,))
     # rodapé: faixa contínua e onda à direita
-    onda([(0, 1)] + curva(xs, lambda x: .983 - .006 * np.sin(np.pi * x)) + [(1, 1)], SALMAO + (240,))
-    onda([(0, 1)] + curva(xs, lambda x: 1.0 - .025 * np.sin(np.pi * x / 2) ** 2.2) + [(1, 1)], (204, 149, 118, 235))
+    onda([(0, 1)] + curva(xs, lambda x: .983 - .006 * np.sin(np.pi * x)) + [(1, 1)], ONDA1 + (240,))
+    onda([(0, 1)] + curva(xs, lambda x: 1.0 - .025 * np.sin(np.pi * x / 2) ** 2.2) + [(1, 1)], ONDA4 + (235,))
     # filete dourado no rodapé
     pts = [(x * W, (.968 - .004 * np.sin(np.pi * x)) * H) for x in np.linspace(.08, .92, 120)]
-    d.line(pts, fill=DOURADO + (150,), width=int(1.6 * S))
+    d.line(pts, fill=FILETE + (150,), width=int(1.6 * S))
     lay = lay.resize((w, h), Image.LANCZOS)
     base.paste(lay, (0, 0), lay)
     # monograma "LC" bem claro, no canto superior direito (como na declaração antiga)
     mono = texto_espacado('LC', fonte('Cinzel.ttf', 330, 400), -40)
     mono = mono.point(lambda v: v * 0.10)
-    cor = Image.new('RGB', mono.size, DOURADO)
+    cor = Image.new('RGB', mono.size, MONO)
     base.paste(cor, (w - mono.width - 70, 120), mono)
     return base
 
@@ -195,7 +198,7 @@ def marca_dagua(lado=1400):
     k = lado / max(m.size)
     m = m.resize((int(m.width * k), int(m.height * k)), Image.LANCZOS)
     m = m.point(lambda v: int(v * 0.55))
-    rgb = Image.new('RGB', m.size, (236, 214, 200))
+    rgb = Image.new('RGB', m.size, MARCA)
     rgb.putalpha(m)
     return rgb
 
