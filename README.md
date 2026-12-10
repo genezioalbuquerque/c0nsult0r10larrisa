@@ -37,9 +37,18 @@ O prontuário é preenchido à mão (de propósito, não é automático).
 O folder de clareamento não tem preço fixo: o valor vem da Tabela de preços (ou dos campos da tela)
 e é escrito no PDF na hora de gerar. Em branco, saem linhas para preencher à mão.
 
+Protocolos e medicação
+Os textos não trazem protocolo clínico nem doses: a Dra. Larissa usa o protocolo dela e escreve a
+medicação na prescrição. No termo de clareamento, o item 1 tem linhas para produto, concentração,
+número de sessões e intervalo. Ela não faz implante, então não há termo de implante.
+
+Marca d'água
+O dente aparece bem claro ao fundo dos PDFs de docs/ (menos no prontuário) e é o papel padrão dos
+documentos emitidos pelo sistema (pode trocar para Padrão ou Mármore na tela de cada documento).
+
 Para refazer a identidade ou os PDFs de docs/
   python3 fonte/gerar_identidade.py                 # logo, papel, marca d'água, foto provisória
   python3 fonte/refazer_docs.py PASTA_DOS_ORIGINAIS  # aplica a identidade nos PDFs-modelo
 Os PDFs de docs/ mantêm o mesmo layout dos originais, então os mapas de coordenadas do index.html
-continuam valendo. Se algum PDF mudar de layout, recalcule o mapa e confira visualmente.
+continuam valendo (no termo de consentimento, a página de implante sai e as seguintes sobem uma posição). Se algum PDF mudar de layout, recalcule o mapa e confira visualmente.
 O ditado por voz funciona no Chrome e no Edge. Teste cada documento antes de usar com pacientes.
