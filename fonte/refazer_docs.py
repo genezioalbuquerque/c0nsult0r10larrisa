@@ -68,6 +68,10 @@ TEXTOS = [
     ('o CONTRATADO', 'a CONTRATADA'),
     ('CONTRATADO |', 'CONTRATADA |'),
     ('do Contratado', 'da Contratada'),
+    # folder de clareamento: sem preços fixos (a Dra. define no sistema, na tabela de preços)
+    ('R$ 650,00', 'R$ ______'),
+    ('R$ 250,00', 'R$ ______'),
+    ('R$ 200,00', 'R$ ______'),
 ]
 
 # imagens por tamanho (largura, altura) -> arquivo novo
@@ -167,6 +171,14 @@ def troca_textos(cont, fontes):
     return cont
 
 
+def preco_grande(cont):
+    """Folder: o 'R$ 650,00' grande é alinhado à direita via Td; recalcula o Td para o texto novo."""
+    def f(m):
+        x = float(m.group(1)) + stringWidth('R$ 650,00', 'Helvetica-Bold', 25) - stringWidth('R$ ______', 'Helvetica-Bold', 25)
+        return '%.4f 0 Td (R$ ______) Tj T* -%.4f 0 Td' % (x, x)
+    return re.sub(r'([\d.]+) 0 Td \(R\$ 650,00\) Tj T\* -[\d.]+ 0 Td', f, cont)
+
+
 def troca_cores(cont):
     def f(m):
         return CORES.get(m.group(1), m.group(1)) + ' ' + m.group(2)
@@ -180,6 +192,7 @@ def refaz(orig, dest):
     for page in w.pages:
         cont = page.get_contents().get_data().decode('latin1')
         cont = troca_cores(cont)
+        cont = preco_grande(cont)
         cont = troca_textos(cont, fontes_da_pagina(page))
         s = DecodedStreamObject(); s.set_data(cont.encode('latin1'))
         page.replace_contents(s)

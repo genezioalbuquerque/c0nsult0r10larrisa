@@ -34,6 +34,8 @@ Preenchimento automático
 Termo de consentimento, contrato, encaminhamento completo e orientações pós-operatórias saem do PDF
 de docs/ já com os dados do paciente. Assinaturas, rubricas e o CPF da dentista ficam em branco.
 O prontuário é preenchido à mão (de propósito, não é automático).
+O folder de clareamento não tem preço fixo: o valor vem da Tabela de preços (ou dos campos da tela)
+e é escrito no PDF na hora de gerar. Em branco, saem linhas para preencher à mão.
 
 Para refazer a identidade ou os PDFs de docs/
   python3 fonte/gerar_identidade.py                 # logo, papel, marca d'água, foto provisória
