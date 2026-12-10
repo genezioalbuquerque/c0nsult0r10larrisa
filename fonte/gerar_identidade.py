@@ -236,17 +236,17 @@ def foto_circular(arq, lado=560, cx=.505, cy=.25, frac=.62):
 
 def marmore(w=1240, h=1754):
     """Papel mármore: veios do mármore do Dr. Genézio (fonte/marmore-base.jpg) recoloridos,
-    bem suaves, nos tons rosé/rose gold. Só o mármore (o LC fica no papel Padrão)."""
+    bem suaves (marca d'água), nos tons rosé/rose gold, sobre fundo branco. Só o mármore (o LC fica no papel Padrão)."""
     g = Image.open(os.path.join(AQUI, 'marmore-base.jpg')).convert('L').resize((w, h), Image.LANCZOS)
     L = np.asarray(g).astype(float)
     fundo, escuro = np.percentile(L, 60), np.percentile(L, 0.3)
     d = np.clip((fundo - L) / (fundo - escuro), 0, 1)[..., None]
-    pap, sal, ros = (np.array(c, float) for c in (PAPEL, SALMAO, DOURADO))
+    pap, sal, ros = (np.array(c, float) for c in ((255, 255, 255), SALMAO, DOURADO))  # fundo branco
     a = np.clip(d * 1.5, 0, 1)            # veios claros: salmão
     b = np.clip((d - .55) / .45, 0, 1)    # miolo dos veios: rose gold
-    cor = pap * (1 - a * .22) + sal * a * .22
-    cor = cor * (1 - b * .08) + ros * b * .08
-    cor += np.random.default_rng(5).normal(0, 1.4, (h, w, 1))
+    cor = pap * (1 - a * .13) + sal * a * .13
+    cor = cor * (1 - b * .04) + ros * b * .04
+    cor += np.random.default_rng(5).normal(0, .6, (h, w, 1))
     base = Image.fromarray(np.clip(cor, 0, 255).astype('uint8'))
     return base
 
