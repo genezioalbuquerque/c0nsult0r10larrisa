@@ -10,8 +10,9 @@ Estrutura (mantenha tudo na mesma pasta do repositório)
   lib/                  jsPDF 2.5.1, pdf-lib 1.17.1 e a fonte Inter (sem depender de site externo)
   docs/                 PDFs-modelo (preenchimento automático e modelos para imprimir)
   logo.png              logo colorida (rose gold)          logo-branca.png   logo para fundo escuro
-  logo-horizontal.png   logo colorida na horizontal      marmore.jpg       papel de fundo (ondas rosé)
-  marca-dagua.png       símbolo do dente, bem claro      foto.png          foto da Dra. (plano de tratamento, orientações e folder)
+  logo-horizontal.png   logo colorida na horizontal      marmore.jpg       papel Mármore (veios rosé suaves)
+  marca-dagua.png       símbolo do dente, bem claro      monograma.png     "LC" bem claro (papel Padrão)
+  foto.png              foto da Dra. (plano de tratamento, orientações e folder)
   fonte/                scripts que geram a identidade e refazem os PDFs de docs/
 
 Paleta

@@ -96,7 +96,7 @@ const semPac='<div class="card"><h2>Escolha um paciente</h2><p>Busque o paciente
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){V0.s=b.dataset.ir;render()}});
 function cab(k,acoes){const[,t,n]=ARQ[k];return '<div class="top"><div><div class="kick">ARQUIVO '+n+'</div><h1>'+t+'</h1></div><div class="acoes">'+acoes+'</div></div>'}
 const PAPEL=['Padrão','Mármore',"Marca d'água"],TIT={rec:'RECEITUÁRIO',atb:'RECEITUÁRIO',rce:'CONTROLE ESPECIAL',atest:'ATESTADO',decl:'DECLARAÇÃO',exm:'SOLICITAÇÃO DE EXAMES',enc:'ENCAMINHAMENTO'};
-function a4(){const ly=V0.ly;return '<div class="kick" style="margin-bottom:8px">PRÉVIA DO PAPEL</div><div class="a4" style="'+(ly==1?'background-image:url(marmore.jpg)':'')+'">'+(ly==2?'<img class="wm" src="marca-dagua.png" alt="">':'')+'<img class="lg" src="logo.png" alt=""><div class="tt">'+TIT[V0.f]+'</div>'+(ly==0&&(V0.f=='rec'||V0.f=='atb'||V0.f=='rce')?'<div class="em"></div><div class="ln"></div>':'<div style="flex:1"></div>')+'<div class="sg"></div></div>'}
+function a4(){const ly=V0.ly;return '<div class="kick" style="margin-bottom:8px">PRÉVIA DO PAPEL</div><div class="a4" style="'+(ly==1?'background-image:url(marmore.jpg)':'')+'">'+(ly==2?'<img class="wm" src="marca-dagua.png" alt="">':ly==0?'<img class="wm" src="monograma.png" alt="">':'')+'<img class="lg" src="logo.png" alt=""><div class="tt">'+TIT[V0.f]+'</div>'+(ly==0&&(V0.f=='rec'||V0.f=='atb'||V0.f=='rce')?'<div class="em"></div><div class="ln"></div>':'<div style="flex:1"></div>')+'<div class="sg"></div></div>'}
 const TB=['tcl','tcla','tsis','tpro'];
 function arqTab(){const k=V0.f,q=cur()||(TB.includes(k)?{nome:'nenhum (o termo sai em branco)'}:null);
 if(k.startsWith('m-'))return modTab(k);
@@ -234,7 +234,7 @@ it.forEach((x,k)=>txt(d,'( X )  '+x,26,102+k*7.2,{s:11}));const y=106+it.length*
 if(ind){txt(d,'Indicação clínica / dente(s):',20,y,{b:1,s:10,c:NV});d.splitTextToSize(ind,170).slice(0,4).forEach((l,k)=>txt(d,l,20,y+7+k*7,{s:11}))}
 rodape(d,data,im,us,ur,252)}
 async function gerar(pr){const w=pr?window.open('','_blank'):null,p=cur()||{id:'',nome:'em-branco'},t=V0.f,dt=$('#dd').value||($('#dd').value=hoje()),us=$('#cs').checked,ur=$('#cr').checked;
-const [L,st,ru]=await Promise.all([imgi('logo.png'),imgi(S.st),imgi(S.ru)]);G={ly:V0.ly};G.m=await imgi([0,'marmore.jpg','marca-dagua.png'][G.ly]);if(G.ly&&!G.m)alert('Não consegui carregar o papel timbrado. Confirme que marmore.jpg e marca-dagua.png estão no repositório, na mesma pasta do index.html.');const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),v=id=>$('#'+id)?.value||'';
+const [L,st,ru]=await Promise.all([imgi('logo.png'),imgi(S.st),imgi(S.ru)]);G={ly:V0.ly};G.m=await imgi(['monograma.png','marmore.jpg','marca-dagua.png'][G.ly]);if(!G.m)alert('Não consegui carregar o papel timbrado. Confirme que monograma.png, marmore.jpg e marca-dagua.png estão no repositório, na mesma pasta do index.html.');const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),v=id=>$('#'+id)?.value||'';
 const hr=v('h1')||v('h2')?'no período das '+(v('h1')||'____')+' às '+(v('h2')||'____')+' horas':'no período das ____ às ____ horas';
 if(t=='rec')receita(d,L,p,v('pr'),dt,[st,ru],us,ur,'',0);
 if(t=='atb'){receita(d,L,p,v('pr'),dt,[st,ru],us,ur,'1ª VIA  |  PACIENTE',1);d.addPage();receita(d,L,p,v('pr'),dt,[st,ru],us,ur,'2ª VIA  |  FARMÁCIA (RETIDA)',1)}

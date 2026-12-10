@@ -1,7 +1,7 @@
 """Gera a identidade visual da Dra. Larissa Colaço (imagens da raiz do repositório).
 
 Uso:  python3 fonte/gerar_identidade.py
-Saída (mármore a partir de fonte/marmore-base.jpg): logo.png, logo-branca.png, logo-horizontal.png, marmore.jpg, marca-dagua.png, foto.png
+Saída (mármore a partir de fonte/marmore-base.jpg): logo.png, logo-branca.png, logo-horizontal.png, marmore.jpg, marca-dagua.png, monograma.png, foto.png
        e fonte/saida/logo-docs.png (logo branca no formato dos cabeçalhos dos PDFs de docs/)
 Fontes (OFL, em fonte/fontes): Cinzel, Montserrat, Great Vibes.
 """
@@ -235,8 +235,8 @@ def foto_circular(arq, lado=560, cx=.505, cy=.25, frac=.62):
     return out
 
 def marmore(w=1240, h=1754):
-    """Papel mármore: veios do mármore do Dr. Genézio (fonte/marmore-base.jpg) recoloridos
-    nos tons rosé/rose gold, com o monograma "LC" bem claro no meio da página."""
+    """Papel mármore: veios do mármore do Dr. Genézio (fonte/marmore-base.jpg) recoloridos,
+    bem suaves, nos tons rosé/rose gold. Só o mármore (o LC fica no papel Padrão)."""
     g = Image.open(os.path.join(AQUI, 'marmore-base.jpg')).convert('L').resize((w, h), Image.LANCZOS)
     L = np.asarray(g).astype(float)
     fundo, escuro = np.percentile(L, 60), np.percentile(L, 0.3)
@@ -244,14 +244,20 @@ def marmore(w=1240, h=1754):
     pap, sal, ros = (np.array(c, float) for c in (PAPEL, SALMAO, DOURADO))
     a = np.clip(d * 1.5, 0, 1)            # veios claros: salmão
     b = np.clip((d - .55) / .45, 0, 1)    # miolo dos veios: rose gold
-    cor = pap * (1 - a * .38) + sal * a * .38
-    cor = cor * (1 - b * .16) + ros * b * .16
+    cor = pap * (1 - a * .22) + sal * a * .22
+    cor = cor * (1 - b * .08) + ros * b * .08
     cor += np.random.default_rng(5).normal(0, 1.4, (h, w, 1))
     base = Image.fromarray(np.clip(cor, 0, 255).astype('uint8'))
-    mono = texto_espacado('LC', fonte('Cinzel.ttf', 560, 400), -60)
-    mono = mono.point(lambda v: v * 0.12)
-    base.paste(Image.new('RGB', mono.size, MONO), ((w - mono.width) // 2, (h - mono.height) // 2 + 40), mono)
     return base
+
+
+def monograma():
+    """Monograma "LC" bem claro (PNG transparente), no meio da página do papel Padrão."""
+    m = texto_espacado('LC', fonte('Cinzel.ttf', 560, 400), -60)
+    m = m.crop(m.getbbox())
+    im = Image.new('RGBA', m.size, MONO + (0,))
+    im.putalpha(m.point(lambda v: int(v * 0.13)))
+    return im
 
 
 if __name__ == '__main__':
@@ -265,6 +271,7 @@ if __name__ == '__main__':
     p.save(os.path.join(RAIZ, 'marmore.jpg'), quality=86, optimize=True, progressive=True)
     print('marmore.jpg', p.size, os.path.getsize(os.path.join(RAIZ, 'marmore.jpg')) // 1024, 'KB')
     salva_png(marca_dagua(), 'marca-dagua.png')
+    salva_png(monograma(), 'monograma.png')
     # foto: python3 fonte/gerar_identidade.py --foto CAMINHO.jpg  (sem --foto, mantém o foto.png atual)
     if '--foto' in sys.argv:
         salva_png(foto_circular(sys.argv[sys.argv.index('--foto') + 1]), 'foto.png')
