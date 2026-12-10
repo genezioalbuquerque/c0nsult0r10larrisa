@@ -207,7 +207,7 @@ txt(d,'Idade:',14,y+9,{b:1,s:9,c:NV});txt(d,i!==''?i+' anos':'',27,y+9,{s:10.5})
 if(sexo){txt(d,'Sexo:',66,y+9,{b:1,s:9,c:NV});txt(d,p.sexo||'',77,y+9,{s:10.5});lin(d,76,110,y+10.2)}}
 /* rodapé com contatos (como no material da Dra.) */
 function rod(d){if(G.ly!=1)lin(d,20,190,281.5,CLR);txt(d,'WhatsApp '+D.fone+'   ·   '+D.ig+'   ·   '+D.end+', '+D.cid+' - '+D.uf,105,285.5,{s:7.5,c:GR,a:'center'})}
-function rodape(d,data,im,usarSt,usarRu,yS,pacSig){const[ds,dr]=im,jt=ds&&dr&&Math.abs(ds.w/ds.h-dr.w/dr.h)<.03;/* carimbo e rubrica na mesma tela: rubrica por cima, na posição original */if(usarSt)jt?fit(d,ds,112,yS-27,80,26):fit(d,ds,112,yS-26,80,24);if(usarRu)jt?fit(d,dr,112,yS-27,80,26):fit(d,dr,128,yS-18,38,17);
+function rodape(d,data,im,usarSt,usarRu,yS,pacSig){const[ds,dr]=im,jt=ds&&dr&&Math.abs(ds.w/ds.h-dr.w/dr.h)<.03;/* carimbo e rubrica na mesma tela: rubrica por cima, na posição original *//* tamanho de carimbo real: 5 cm de largura, centrado na linha de assinatura */if(usarSt)jt?fit(d,ds,127,yS-19.5,50,17.5):fit(d,ds,127,yS-19,50,17);if(usarRu)jt?fit(d,dr,127,yS-19.5,50,17.5):fit(d,dr,137,yS-14,30,12);
 lin(d,108,196,yS,NV);txt(d,D.nome+'  |  CRO-'+D.uf+' '+D.cro,152,yS+4.5,{b:1,s:8.5,c:NV,a:'center'});txt(d,D.prof,152,yS+8.5,{s:8,c:GR,a:'center'});
 if(pacSig){lin(d,14,100,yS,NV);txt(d,pacSig,57,yS+4.5,{s:8,c:GR,a:'center'})}else txt(d,'Data: '+br(data),14,yS-2,{s:10.5});rod(d)}
 function receita(d,L,p,pres,data,im,us,ur,via,atb){topo(d,L,'RECEITUÁRIO',via);d.setFont('helvetica','normal');d.setFontSize(G.ly?12:11);const ls=d.splitTextToSize(pres||'',G.ly?176:172);
