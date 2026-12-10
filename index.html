@@ -96,7 +96,7 @@ const semPac='<div class="card"><h2>Escolha um paciente</h2><p>Busque o paciente
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){V0.s=b.dataset.ir;render()}});
 function cab(k,acoes){const[,t,n]=ARQ[k];return '<div class="top"><div><div class="kick">ARQUIVO '+n+'</div><h1>'+t+'</h1></div><div class="acoes">'+acoes+'</div></div>'}
 const PAPEL=['Padrão','Mármore',"Marca d'água"],TIT={rec:'RECEITUÁRIO',atb:'RECEITUÁRIO',rce:'CONTROLE ESPECIAL',atest:'ATESTADO',decl:'DECLARAÇÃO',exm:'SOLICITAÇÃO DE EXAMES',enc:'ENCAMINHAMENTO'};
-function a4(){const ly=V0.ly;return '<div class="kick" style="margin-bottom:8px">PRÉVIA DO PAPEL</div><div class="a4" style="'+(ly==1?'background-image:url(marmore.jpg)':'')+'">'+(ly==2?'<img class="wm" src="marca-dagua.png" alt="">':ly==0?'<img class="wm" src="monograma.png" alt="">':'')+'<img class="lg" src="logo.png" alt=""><div class="tt">'+TIT[V0.f]+'</div>'+(ly==0&&(V0.f=='rec'||V0.f=='atb'||V0.f=='rce')?'<div class="em"></div><div class="ln"></div>':'<div style="flex:1"></div>')+'<div class="sg"></div></div>'}
+function a4(){const ly=V0.ly;return '<div class="kick" style="margin-bottom:8px">PRÉVIA DO PAPEL</div><div class="a4" style="'+(ly==1?'background-image:url(marmore.jpg)':'')+'">'+(ly==2?'<img class="wm" src="marca-dagua.png" alt="">':ly==0?'<img class="wm" src="monograma.png" alt="">':'')+'<img class="lg" src="logo.png" alt=""><div class="tt">'+TIT[V0.f]+'</div>'+(V0.f=='rec'||V0.f=='atb'||V0.f=='rce'?(ly==0?'<div class="em"></div>':'')+'<div class="ln"></div>':'<div style="flex:1"></div>')+'<div class="sg"></div></div>'}
 const TB=['tcl','tcla','tsis','tpro'];
 function arqTab(){const k=V0.f,q=cur()||(TB.includes(k)?{nome:'nenhum (o termo sai em branco)'}:null);
 if(k.startsWith('m-'))return modTab(k);
@@ -211,7 +211,7 @@ function rodape(d,data,im,usarSt,usarRu,yS,pacSig){const[ds,dr]=im,jt=ds&&dr&&Ma
 lin(d,108,196,yS,NV);txt(d,D.nome+'  |  CRO-'+D.uf+' '+D.cro,152,yS+4.5,{b:1,s:8.5,c:NV,a:'center'});txt(d,D.prof,152,yS+8.5,{s:8,c:GR,a:'center'});
 if(pacSig){lin(d,14,100,yS,NV);txt(d,pacSig,57,yS+4.5,{s:8,c:GR,a:'center'})}else txt(d,'Data: '+br(data),14,yS-2,{s:10.5});rod(d)}
 function receita(d,L,p,pres,data,im,us,ur,via,atb){topo(d,L,'RECEITUÁRIO',via);d.setFont('helvetica','normal');d.setFontSize(G.ly?12:11);const ls=d.splitTextToSize(pres||'',G.ly?176:172);
-if(G.ly){pac(d,p,62,1);txt(d,'PRESCRIÇÃO',14,84,{b:1,s:10,c:NV});ls.slice(0,18).forEach((l,k)=>txt(d,l,14,94+k*8,{s:12}))}
+if(G.ly){pac(d,p,62,1);txt(d,'PRESCRIÇÃO',14,84,{b:1,s:10,c:NV});for(let k=0;k<18;k++){const y=96+k*8;lin(d,14,196,y,CLR);if(ls[k])txt(d,ls[k],15,y-2,{s:12})}}
 else{emit(d,46);pac(d,p,82,1);txt(d,'PRESCRIÇÃO',14,106,{b:1,s:11,c:NV});for(let k=0;k<14;k++){const y=116+k*9;lin(d,14,196,y,CLR);if(ls[k])txt(d,ls[k],16,y-1.8,{s:11})}}
 if(atb)txt(d,'Receita de antimicrobiano: válida por 10 dias a partir da data de emissão. A farmácia retém a 2ª via e devolve a 1ª via ao paciente.',105,276,{s:7.3,c:GR,a:'center'});
 rodape(d,data,im,us,ur,264)}
