@@ -1,7 +1,7 @@
 """Gera a identidade visual da Dra. Larissa Colaço (imagens da raiz do repositório).
 
 Uso:  python3 fonte/gerar_identidade.py
-Saída: logo.png, logo-branca.png, logo-horizontal.png, marmore.jpg, marca-dagua.png, foto.png
+Saída (mármore a partir de fonte/marmore-base.jpg): logo.png, logo-branca.png, logo-horizontal.png, marmore.jpg, marca-dagua.png, monograma.png, foto.png
        e fonte/saida/logo-docs.png (logo branca no formato dos cabeçalhos dos PDFs de docs/)
 Fontes (OFL, em fonte/fontes): Cinzel, Montserrat, Great Vibes.
 """
@@ -234,6 +234,31 @@ def foto_circular(arq, lado=560, cx=.505, cy=.25, frac=.62):
     im.putalpha(m); out.paste(im, (0, 0), im)
     return out
 
+def marmore(w=1240, h=1754):
+    """Papel mármore: veios do mármore do Dr. Genézio (fonte/marmore-base.jpg) recoloridos,
+    bem suaves (marca d'água), nos tons rosé/rose gold, sobre fundo branco. Só o mármore (o LC fica no papel Padrão)."""
+    g = Image.open(os.path.join(AQUI, 'marmore-base.jpg')).convert('L').resize((w, h), Image.LANCZOS)
+    L = np.asarray(g).astype(float)
+    fundo, escuro = np.percentile(L, 60), np.percentile(L, 0.3)
+    d = np.clip((fundo - L) / (fundo - escuro), 0, 1)[..., None]
+    pap, sal, ros = (np.array(c, float) for c in ((255, 255, 255), SALMAO, DOURADO))  # fundo branco
+    a = np.clip(d * 1.5, 0, 1)            # veios claros: salmão
+    b = np.clip((d - .55) / .45, 0, 1)    # miolo dos veios: rose gold
+    cor = pap * (1 - a * .13) + sal * a * .13
+    cor = cor * (1 - b * .04) + ros * b * .04
+    cor += np.random.default_rng(5).normal(0, .6, (h, w, 1))
+    base = Image.fromarray(np.clip(cor, 0, 255).astype('uint8'))
+    return base
+
+
+def monograma():
+    """Monograma "LC" bem claro (PNG transparente), no meio da página do papel Padrão."""
+    m = texto_espacado('LC', fonte('Cinzel.ttf', 560, 400), -60)
+    m = m.crop(m.getbbox())
+    im = Image.new('RGBA', m.size, MONO + (0,))
+    im.putalpha(m.point(lambda v: int(v * 0.13)))
+    return im
+
 
 if __name__ == '__main__':
     emp = logo_empilhada(1.0)
@@ -242,10 +267,11 @@ if __name__ == '__main__':
     salva_png(com_margem(pinta(emp, 'ouro'), 20, 20), 'logo.png', 1400)
     salva_png(com_margem(pinta(hor_s, (255, 255, 255)), 16, 16), 'logo-branca.png', 1400)
     salva_png(com_margem(pinta(hor, 'ouro'), 16, 16), 'logo-horizontal.png', 1600)
-    p = papel()
+    p = marmore()
     p.save(os.path.join(RAIZ, 'marmore.jpg'), quality=86, optimize=True, progressive=True)
     print('marmore.jpg', p.size, os.path.getsize(os.path.join(RAIZ, 'marmore.jpg')) // 1024, 'KB')
     salva_png(marca_dagua(), 'marca-dagua.png')
+    salva_png(monograma(), 'monograma.png')
     # foto: python3 fonte/gerar_identidade.py --foto CAMINHO.jpg  (sem --foto, mantém o foto.png atual)
     if '--foto' in sys.argv:
         salva_png(foto_circular(sys.argv[sys.argv.index('--foto') + 1]), 'foto.png')
