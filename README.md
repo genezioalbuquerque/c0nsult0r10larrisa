@@ -1,1 +1,43 @@
-# c0nsult0r10larrisa
+CONSULTÓRIO DIGITAL - Dra. Larissa Colaço
+=========================================
+Cirurgiã-Dentista | CRO-PB 12092 | Olivedos - PB | WhatsApp (83) 99406-9440 | @dralarissacolaco
+
+Sistema web (uma página só) que gera os documentos do consultório em PDF. Roda no navegador,
+sem servidor, sem banco de dados e sem login. Publicado pelo GitHub Pages.
+
+Estrutura (mantenha tudo na mesma pasta do repositório)
+  index.html            o sistema (HTML, CSS e JavaScript)
+  lib/                  jsPDF 2.5.1, pdf-lib 1.17.1 e a fonte Inter (sem depender de site externo)
+  docs/                 PDFs-modelo (preenchimento automático e modelos para imprimir)
+  logo.png              logo colorida (dourado)          logo-branca.png   logo para fundo escuro
+  logo-horizontal.png   logo colorida na horizontal      marmore.jpg       papel de fundo (rosa e salmão)
+  marca-dagua.png       símbolo do dente, bem claro      foto.png          card final do plano de tratamento
+  fonte/                scripts que geram a identidade e refazem os PDFs de docs/
+
+Paleta
+  Dourado (principal) #8F6E43 · Dourado #B08D57 · Salmão #D4A086 · Rosa-claro #F6E8E1 · Papel #F9F4F1 · Texto #3D302A
+
+Como publicar no GitHub Pages
+1. Settings > Pages. Em "Branch", escolha "main" e a pasta "/ (root)". Salve.
+2. Em 1 a 2 minutos o endereço aparece em Settings > Pages.
+3. No tablet, abra o endereço e, em Configurações, envie o carimbo e a rubrica (PNG sem fundo).
+
+Privacidade (importante)
+- O endereço do GitHub Pages é público, e os PDFs da pasta docs também. São modelos em branco.
+- Pacientes, orçamentos, tabela de preços, modelos de prescrição, histórico, CPF da dentista (recibo),
+  carimbo e rubrica ficam SOMENTE no navegador do aparelho (localStorage, chave "consultorio_larissa").
+  Nunca coloque nada disso no repositório.
+- Limpar os dados do navegador apaga tudo: use Configurações > Exportar backup com frequência.
+- Cada aparelho tem os seus próprios dados (não há sincronização).
+
+Preenchimento automático
+Termo de consentimento, contrato, encaminhamento completo e orientações pós-operatórias saem do PDF
+de docs/ já com os dados do paciente. Assinaturas, rubricas e o CPF da dentista ficam em branco.
+O prontuário é preenchido à mão (de propósito, não é automático).
+
+Para refazer a identidade ou os PDFs de docs/
+  python3 fonte/gerar_identidade.py                 # logo, papel, marca d'água, foto provisória
+  python3 fonte/refazer_docs.py PASTA_DOS_ORIGINAIS  # aplica a identidade nos PDFs-modelo
+Os PDFs de docs/ mantêm o mesmo layout dos originais, então os mapas de coordenadas do index.html
+continuam valendo. Se algum PDF mudar de layout, recalcule o mapa e confira visualmente.
+O ditado por voz funciona no Chrome e no Edge. Teste cada documento antes de usar com pacientes.
